@@ -13,6 +13,7 @@ In 2014, my life was handed a variable I couldn't model: a diagnosis of early-on
 I became a self-taught game developer, a digital artist, a novelist, and a poet. Today, through my work at **Wooten-Works Productions**, I write algorithms that translate words into color, build analytical tools for writers, and publish poetry and fiction—including my poetic memoir, *Shades of Me*, and my debut novel, *A Mediterranean Connection*.
 
 ### How I Work: `(::)` and `(:)(:)`
+### How I Work: `(::)` and `:)(:`
 Because my background bridges both data science and creative writing, I treat my desk as a workshop where analytical structure supports—rather than replaces—the human voice:
 
 * **The `(::)` Analytical Mode:** Drawing on my background in statistics and coding (from R visualizations to custom Word macros), I use digital tools to gather research, organize complex storylines, and map structural transitions.

@@ -1,4 +1,4 @@
----
+------------------------------------------------------------------------
 
 title: "About Rebecca D. Wooten, Ph.D."
 
@@ -6,7 +6,7 @@ subtitle: "Living at the intersection of mathematics and metaphor, logic and lon
 
 page-layout: full
 
----
+------------------------------------------------------------------------
 
 I live at the intersection of mathematics and metaphor, logic and longing.
 

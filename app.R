@@ -2,7 +2,7 @@ library(shiny)
 library(bslib)
 library(htmltools)
 library(keys)
-
+library(markdown)
 # Source external module scripts from the stats folder if available
 if (file.exists("stats/chapter1.R")) {
   source("stats/chapter1.R")
@@ -17,15 +17,26 @@ ui <- page_navbar(
             layout_column_wrap(
               width = 1 / 2,
               card(
-                card_header("Where Creativity, Education, and Research Collide"),
+                card_header("About Rebecca D. Wooten, Ph.D."),
                 card_body(
-                  p("Welcome to Wooten Works. This site houses novels, digital art, photo restorations, research, statistics coding, and interactive tools.")
+                  p(em("Living at the intersection of mathematics and metaphor, logic and longing.")),
+                  p("By training, I am a statistician and applied mathematician. I spent over two decades teaching at the University of South Florida, publishing theories on implicit regression, modeling hurricanes, and building statistical tools."),
+                  p("In 2014, a diagnosis of early-onset Parkinson’s disease—and later, Deep Brain Stimulation and a spinal fracture—pulled me away from the traditional classroom. Instead of letting my curiosity shrink, I pivoted into game development, digital art, poetry, and fiction."),
+                  p("Through Wooten-Works Productions, I write algorithms that translate words into color, build analytical tools for writers, and publish works including ", em("Shades of Me"), ", ", em("A Mediterranean Connection"), ", and ", em("The Quintessence Odyssey"), "."),
+                  p(strong("“Data turns into information, information to knowledge—but wisdom is what you do with that knowledge.”")
+                  )
                 )
               ),
               card(
-                card_header("Navigation"),
+                card_header("Where Creativity, Education, and Research Collide"),
                 card_body(
-                  p("Explore the tabs above to view our creative writing, visual art galleries, and interactive statistics apps.")
+                  p("Welcome to Wooten Works. Use the tabs above to explore:"),
+                  tags$ul(
+                    tags$li(strong("Writing:"), " Featured novels, white papers, and downloadable PDF research articles."),
+                    tags$li(strong("Digital Art & Restorations:"), " Six interactive galleries spanning photo restorations, acrylics, voxel art, and 3D builds."),
+                    tags$li(strong("Statistics & Code:"), " Interactive R statistical tools and chapter modules."),
+                    tags$li(strong("Blog:"), " Essays on the writing craft, data, and creative workflows.")
+                  )
                 )
               )
             )
@@ -84,12 +95,16 @@ ui <- page_navbar(
   ),
   
   # Tab 5: Blog
-  nav_panel("Blog",
-            fluidPage(
-              h4("Latest Posts"),
-              p("Blog content coming soon.")
-            )
+  nav_panel(
+    "Blog",
+    fluidPage(
+      h3("Latest Posts"),
+      p("Reflections on writing, statistics, art, and technology."),
+      hr(),
+      uiOutput("blogPosts")
+    )
   )
+  
 )
 
 server <- function(input, output, session) {
@@ -260,6 +275,31 @@ server <- function(input, output, session) {
   output$gallery_firefly <- createGalleryServer("firefly")
   output$gallery_voxel <- createGalleryServer("voxel")
   output$gallery_3d_builds <- createGalleryServer("3d_builds")
+
+  
+  # Dynamic Blog Reader Logic
+  output$blogPosts <- renderUI({
+    blog_files <- sort(
+      list.files("content/blog", pattern = "\\.md$", ignore.case = TRUE),
+      decreasing = TRUE
+    )
+    
+    if (length(blog_files) == 0) {
+      return(p("No blog posts found in content/blog/. Drop a .md file there to publish!"))
+    }
+    
+    tagList(
+      lapply(blog_files, function(file) {
+        card(
+          style = "margin-bottom: 20px;",
+          card_body(
+            includeMarkdown(file.path("content/blog", file))
+          )
+        )
+      })
+    )
+  })
+  
 }
 
 shinyApp(ui, server)

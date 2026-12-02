@@ -1,4 +1,4 @@
----
+------------------------------------------------------------------------
 
 title: "The Hidden AI on Every Writer’s Desk: Separating Research from Voice"
 
@@ -8,7 +8,7 @@ date: "2026-12-01"
 
 categories: \[Writing Craft, AI, Workflow, Data & Story\]
 
----
+------------------------------------------------------------------------
 
 If you spend any time in a creative writing group today, one of the first topics that comes up is artificial intelligence. Usually, the stance is clear and understandable: \*"We don’t use AI."\*
 
@@ -18,7 +18,7 @@ However, as a statistician and applied mathematician turned novelist and poet, I
 
 To have a truly honest conversation about protecting our craft, we need to separate \*\*AI as a ghostwriter\*\* from \*\*AI as a research and organizational tool\*\*.
 
----
+------------------------------------------------------------------------
 
 \### Two Very Different Kinds of AI
 
@@ -58,7 +58,7 @@ D --\> E\[Result: Slower research, outdated facts, higher barrier\]
 
 When most writers say they don't use AI, what they really mean is: \*\*"I write my own storylines and prose."\*\* Clarifying that distinction frees us from pretending we are working in an analog bubble.
 
----
+------------------------------------------------------------------------
 
 \### My Approach: Separating \`(::)\` Research from \`(:)(:)\` Creation
 
@@ -84,7 +84,7 @@ Once the research is gathered and the structure is mapped, I switch to \*\*\`(:)
 
 The art of using AI isn't letting it speak for you; it is letting it clear away the clutter so you can find your own voice.
 
----
+------------------------------------------------------------------------
 
 \### From Data to Wisdom
 
